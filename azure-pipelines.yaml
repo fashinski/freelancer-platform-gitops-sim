@@ -1,0 +1,32 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  azureSubscription: 'Azure subscription 1' 
+  resourceGroupName: 'FreelancerPlatformRG'
+  webAppName: 'freelancer-webapp'
+
+steps:
+- task: AzureResourceManagerTemplateDeployment@3
+  displayName: 'Deploy ARM Template'
+  inputs:
+    deploymentScope: 'Resource Group'
+    azureResourceManagerConnection: $(azureSubscription)
+    subscriptionId: $(subscriptionId)
+    action: 'Create Or Update Resource Group'
+    resourceGroupName: $(resourceGroupName)
+    location: 'North Europe'
+    templateLocation: 'Linked artifact'
+    csmFile: 'azuredeploy.json'
+    overrideParameters: '-location "northeurope"'
+
+- task: AzureAppServiceManage@0
+  displayName: 'Deploy Web App'
+  inputs:
+    azureSubscription: $(azureSubscription)
+    appType: 'webApp'
+    appName: $(webAppName)
+    package: '$(System.DefaultWorkingDirectory)/**/*.zip'

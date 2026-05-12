@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; text-align: center; padding: 50px;">
+  <h1>Payment Successful! 🎉</h1>
+  <p>Your invoice is being generated...</p>
+  <div id="status">Please wait</div>
+  
+ <script>
+  fetch('https://freelancer-func.azurewebsites.net/api/GenerateInvoice')  
+    .then(response => {
+      if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+      return response.json();
+    })
+    .then(data => {
+      document.getElementById("status").innerHTML = 
+        `<a href="${data.pdfUrl}" target="_blank">Download Invoice</a>`;
+    })
+    .catch(error => {
+      document.getElementById("status").innerHTML = 
+        `Error: ${error.message}`;
+      console.error(error);
+    });
+</script>
+</body>
+</html>

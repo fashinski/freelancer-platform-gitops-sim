@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: freelancer-platform
+
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/fashinski/freelancer-platform-gitops-sim.git
+    targetRevision: main
+    path: gitops
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: freelancer-sim
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,17 @@
+#r "Newtonsoft.Json"
+
+using System.Net;
+using System.Text;
+
+public static HttpResponseMessage Run(HttpRequestMessage req, TraceWriter log)
+{
+    log.Info("Generating demo invoice...");
+    log.Info("CUSTOM LOG: Function started");
+    return new HttpResponseMessage {
+        Content = new StringContent(
+            "{\"pdfUrl\":\"https://freelancer-webapp.azurewebsites.net/sample-invoice.pdf\"}", 
+            Encoding.UTF8, 
+            "application/json"
+        )
+    };
+}

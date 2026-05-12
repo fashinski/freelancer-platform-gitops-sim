@@ -1,0 +1,29 @@
+name: gitops-sim
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-gitops-sim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show simulated flow
+        run: |
+          echo "Simulated CI: build image"
+          echo "Simulated CI: publish image"
+          echo "Simulated CI: update GitOps manifests"
+          echo "Simulated CD: Argo CD would sync from Git"
+
+      - name: Validate files
+        run: |
+          test -f gitops/kustomization.yaml
+          test -f gitops/frontend-deployment.yaml
+          test -f argocd/freelancer-platform-app.yaml
+          grep -q "replicas:" gitops/frontend-deployment.yaml
